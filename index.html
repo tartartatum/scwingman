@@ -1,0 +1,223 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S.C. Wingman - free tools for Star Citizen pilots</title>
+<meta name="description" content="S.C. Wingman: a free side panel, kneeboard key search, on-screen telemetry and touch decks for Star Citizen. Works alongside Smart Citizen. Unofficial fan tool.">
+<style>
+:root{--bg:#04080e;--pan:#0b131e;--pan2:#0f1b2a;--line:#1c3350;--blue:#3d8fe0;--blue1:#4fa3ff;--blue2:#9fc8ff;--txt:#e9eef5;--dim:#9aa9ba;--ok:#3ddc84;--warn:#ffb000}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.6 'Segoe UI',system-ui,sans-serif}
+a{color:var(--blue2);text-decoration:none}a:hover{text-decoration:underline}
+img{display:block;max-width:100%}
+.hgrid>*,.feat>*,.stats>*,.sc>*,.price>*,.faq>*,.duo>*,.fgrid>*{min-width:0}body{overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+header{position:sticky;top:0;z-index:5;background:rgba(4,8,14,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(28,51,80,.7)}
+.top{display:flex;align-items:center;gap:14px;height:66px}
+.top img{width:34px;height:34px;border-radius:50%}
+.wm{font:600 17px 'Segoe UI';letter-spacing:4px;color:#fff;white-space:nowrap}.wm span{color:var(--blue1)}
+nav{margin-left:auto;display:flex;gap:24px;font-size:14.5px}nav a{color:var(--dim)}nav a:hover{color:#fff;text-decoration:none}
+.hbtn{margin-left:18px;padding:8px 18px;border-radius:22px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero:before{content:'';position:absolute;inset:0;background:url(img/limb.webp) center 78%/cover no-repeat;opacity:.9}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,8,14,.96) 0%,rgba(4,8,14,.75) 46%,rgba(4,8,14,.2) 100%)}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:74px;padding-bottom:82px}
+.badge{width:96px;height:96px;border-radius:50%;box-shadow:0 0 40px rgba(61,143,224,.45);margin-bottom:22px}
+.hero h1{margin:0 0 14px;font:700 54px/1.06 'Segoe UI';letter-spacing:-.5px}.hero h1 span{color:var(--blue1)}
+.lead{margin:0 0 28px;color:#c3d0de;font-size:19px;max-width:540px}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.big{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border-radius:30px;background:linear-gradient(180deg,#4fa3ff,#2f7fd6);color:#fff;font:600 18px 'Segoe UI';box-shadow:0 8px 30px rgba(61,143,224,.35)}
+.big:hover{text-decoration:none;filter:brightness(1.08)}.big svg{width:20px;height:20px}
+.free{padding:4px 12px;border-radius:20px;border:1px solid #1d6a43;background:rgba(61,220,132,.1);color:var(--ok);font-size:13px;font-weight:600;letter-spacing:1px}
+.micro{margin:12px 2px 0;color:var(--dim);font-size:14px}
+.ghost{padding:14px 24px;border-radius:30px;border:1px solid var(--blue);color:var(--blue2);font-size:16px}
+
+.mock{position:relative;justify-self:end;width:100%;max-width:520px}
+.screen{border-radius:18px;border:1px solid #27476d;background:rgba(6,12,20,.55);padding:18px 0 18px 18px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(79,163,255,.05)}
+.screen img{border-radius:10px 0 0 10px}
+.cap{position:absolute;left:-12px;bottom:-16px;background:var(--pan2);border:1px solid var(--line);border-radius:14px;padding:9px 14px;font-size:13.5px;color:var(--dim)}.cap b{color:#fff;font-weight:600}
+
+.trust{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;justify-content:center;padding:22px 0;color:var(--dim);font-size:14.5px;border-bottom:1px solid var(--line)}
+.trust b{color:#fff;font-weight:600}.trust i{font-style:normal;color:var(--blue1)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:56px 0 10px}
+.stat{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.stat b{display:block;font:700 40px/1.1 'Segoe UI';color:#fff}.stat b small{font-size:20px;color:var(--blue1)}.stat span{color:var(--dim);font-size:14.5px}
+
+section{padding:56px 0 10px}
+.kick{font:600 13px 'Segoe UI';letter-spacing:3px;color:var(--blue1);margin:0 0 10px}
+h2{margin:0 0 12px;font:700 36px/1.15 'Segoe UI';letter-spacing:-.3px}
+.sub{margin:0 0 30px;color:var(--dim);font-size:17px;max-width:720px}
+.feat{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;padding:34px 0;border-top:1px solid rgba(28,51,80,.6)}
+.feat.flip{grid-template-columns:1.15fr 1fr}.feat.flip .txt{order:2}
+.num{font:700 15px 'Segoe UI';color:var(--blue1);letter-spacing:2px;margin-bottom:8px}
+.feat h3{margin:0 0 10px;font:700 27px/1.2 'Segoe UI'}
+.feat p{margin:0 0 12px;color:#bdc9d6}
+.feat ul{margin:0;padding:0;list-style:none}.feat li{position:relative;padding-left:22px;margin:6px 0;color:var(--dim);font-size:15px}
+.feat li:before{content:'';position:absolute;left:2px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--blue1)}
+.shots2{display:grid;gap:16px}.scap{margin:0;padding:9px 14px;font-size:14px;color:#9fb6cc;border-top:1px solid #23415f}
+.shot{border-radius:18px;border:1px solid #23415f;background:#0a111b;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:1px;vertical-align:4px}
+.tag.f{color:var(--ok);border:1px solid #1d6a43;background:rgba(61,220,132,.08)}.tag.p{color:var(--blue2);border:1px solid #2a5d93;background:rgba(79,163,255,.08)}.tag.s{color:var(--warn);border:1px solid #6b5212;background:rgba(255,176,0,.07)}
+
+.sc{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,#0d1828,#0a121d);border:1px solid var(--line);border-radius:22px;padding:30px 34px}
+.sc p{margin:0 0 10px;color:#bdc9d6}.sc b{color:#fff;font-weight:600}.sc .own{color:#fff;margin-top:14px}
+.sc .side{background:rgba(4,8,14,.5);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sc .side .ghost{display:inline-block;margin-bottom:10px}
+
+.row.buyrow{align-items:center}.row.buyrow span:first-child{flex:1}.row .buy{padding:6px 18px;border-radius:18px;background:var(--blue);color:#fff;font-weight:600;font-size:14px;text-decoration:none}.row .buy.soon{background:transparent;border:1px solid #ffb000;color:#ffb000;font-size:13px;letter-spacing:.3px;padding:5px 14px;cursor:default} 
+
+.price{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pc{background:var(--pan);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.pc h3{margin:0 0 4px;font:700 22px 'Segoe UI'}.pc .pp{color:var(--dim);margin:0 0 16px;font-size:15px}
+.pc.fr{border-color:#1d5c3b;background:linear-gradient(180deg,rgba(61,220,132,.06),var(--pan) 40%)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(28,51,80,.7);font-size:15.5px}.row span:last-child{color:#fff;white-space:nowrap;font-weight:600}.row.mut span:last-child{color:var(--dim);font-weight:400}
+.paused{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:rgba(255,176,0,.07);border:1px solid #5b4612;color:#e9d6a8;font-size:14.5px}
+
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.q{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.q h4{margin:0 0 6px;font:600 17px 'Segoe UI'}.q p{margin:0;color:var(--dim);font-size:15px}
+
+.ai{background:var(--pan);border:1px solid var(--line);border-left:4px solid var(--blue1);border-radius:20px;padding:24px 28px}
+.ai p{margin:0 0 8px;color:#bdc9d6}.ai p:last-child{margin:0}.ai b{color:#fff;font-weight:600}
+.cta{margin:64px 0 0;text-align:center;padding:60px 28px;border-radius:26px;border:1px solid #23415f;background:radial-gradient(ellipse at 50% 120%,rgba(79,163,255,.28),transparent 60%),#08101a}
+.cta img{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;box-shadow:0 0 30px rgba(61,143,224,.4)}
+.cta h2{font-size:34px}.cta .dl{justify-content:center}
+footer{margin:70px 0 0;border-top:1px solid var(--line);background:#03070c}
+.fgrid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:28px;padding:44px 0 26px;font-size:14.5px}
+.fgrid h5{margin:0 0 10px;font:600 13px 'Segoe UI';letter-spacing:2px;color:#fff}.fgrid a,.fgrid p{display:block;color:var(--dim);margin:0 0 7px}
+.fine{border-top:1px solid rgba(28,51,80,.6);padding:18px 0 34px;color:#7d8b9b;font-size:13px}
+
+@media (max-width:860px){
+ .wrap{padding:0 18px}nav{display:none}.hbtn{margin-left:auto}
+ .hgrid{grid-template-columns:1fr;gap:34px;padding-top:44px;padding-bottom:56px}.hero h1{font-size:40px}.lead{font-size:17px}.badge{width:76px;height:76px}
+ .hero:after{background:linear-gradient(180deg,rgba(4,8,14,.9) 0%,rgba(4,8,14,.7) 60%,rgba(4,8,14,.5) 100%)}
+ .mock{justify-self:stretch;max-width:none}.big{width:100%;justify-content:center}.ghost{width:100%;text-align:center}
+ .stats{grid-template-columns:1fr 1fr;margin-top:36px}.stat b{font-size:32px}
+ h2{font-size:28px}.feat,.feat.flip{grid-template-columns:1fr;gap:20px}.feat.flip .txt{order:0}.feat h3{font-size:23px}
+ .sc,.price,.faq{grid-template-columns:1fr}.sc{padding:24px 20px}
+ .fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}
+ .trust{gap:8px 20px;font-size:13.5px}
+}
+.top img.wmk{width:auto;height:26px;border-radius:0}
+
+
+:root{--bg:#0a1b31;--pan:#102540;--pan2:#15304f;--line:#28507a;--dim:#a9bccf}
+html,body{background:radial-gradient(ellipse at 50% 0%,#14345a 0%,#0a1b31 55%,#071426 100%) fixed,var(--bg)}
+body:before{content:"";position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08zM14 32.33V48.5' fill='none' stroke='%234fa3ff' stroke-opacity='.2' stroke-width='1'/%3E%3C/svg%3E");background-size:28px 48.5px;pointer-events:none;z-index:-1}
+header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,255,.25)!important}
+.hero:after{background:linear-gradient(90deg,rgba(10,27,49,.92) 0%,rgba(10,27,49,.6) 46%,rgba(10,27,49,.12) 100%)!important}
+.pc,.q,.sc,.screen,.ai{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08zM14 32.33V48.5' fill='none' stroke='%234fa3ff' stroke-opacity='.2' stroke-width='1'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(79,163,255,.06),rgba(79,163,255,0))!important;background-size:28px 48.5px,auto!important;border-color:var(--line)!important}
+.shot img,.shots2 img{filter:brightness(1.22) contrast(1.08) saturate(1.06)}
+.shot img.closeup{filter:brightness(1.45) contrast(1.2) saturate(1.1)}
+</style></head><body>
+<header><div class="wrap top"><img src="img/w-icon.png" alt=""><img class="wmk" src="img/wordmark.png" alt="S.C. Wingman">
+<nav><a href="#features">Features</a><a href="#smart-citizen">Smart Citizen</a><a href="#pricing">Free</a><a href="#faq">FAQ</a><a href="#help">Help</a></nav>
+<a class="hbtn" href="#download">Download</a></div></header>
+
+<div class="hero"><div class="wrap hgrid">
+ <div>
+  <img class="badge" src="img/w-icon.png" alt="S.C. Wingman">
+  <h1>Your wingman<br>at the <span>screen edge.</span></h1>
+  <p class="lead">Lists, calls, crew, ship parts and every keybind you own, one tab away. Free, built by a pilot for pilots.</p>
+  <div class="dl" id="download"><a class="big" href="#download"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download S.C. Wingman</a><span class="free">FREE</span></div>
+  <p class="micro">Windows 10 / 11 · no account needed</p>
+ </div>
+ <div class="mock"><div class="screen"><img src="img/knee.webp" alt="S.C. Wingman Kneeboard tab: searching gear shows your own landing keys"></div>
+  <div class="cap"><b>Real:</b> type "gear", see your own landing keys</div></div>
+</div></div>
+
+<div class="trust wrap"><span><b>Works alongside</b> <i>Smart Citizen</i></span><span><b>Reads</b> your own keybind file</span><span><b>Sends no keys</b> to the game</span><span><b>Windows only</b></span><span>Unofficial fan tool</span></div>
+
+<div class="wrap">
+<div class="stats">
+ <div class="stat"><b>8</b><span>tabs at your screen edge: Jobs, Status, Lists, Kneeboard, Rig, Hangar, Crew, Help</span></div>
+ <div class="stat"><b>753</b><span>game commands searchable in the Kneeboard, read from your own keybind file</span></div>
+ <div class="stat"><b>13</b><span>colour themes for the tabs and the Edge deck: pick one once and both use it</span></div>
+ <div class="stat"><b>$0</b><span>for the side panel, Kneeboard, Holo, telemetry and the Command Deck (desktop)</span></div>
+</div>
+
+<section id="features">
+ <p class="kick">WHAT YOU GET</p><h2>Everything a crew needs, nothing in the way.</h2>
+ <p class="sub">Each tool works on its own. Use one, or all of them together.</p>
+
+ <div class="feat"><div class="txt"><div class="num">01</div><h3>The Wingman side panel <span class="tag f">FREE</span></h3>
+  <p>Thin tabs at the edge of your screen, like Smart Citizen's. Click one and a narrow drawer slides out; click it again and it's gone.</p>
+  <ul><li>Status: calls (rescue, fight, fuel, medic) and your live ship data</li><li>Crew: party, org wings and health, after a Discord sign-in</li><li>Hangar: your starred ships and their parts, from Smart Citizen</li><li>Drag the tab strip up or down; it remembers where you put it</li></ul></div>
+  <div class="duo"><div class="shot"><img src="img/status.webp" alt="Status tab"></div><div class="shot"><img src="img/hangar.webp" alt="Hangar tab with starred ships"></div></div></div>
+
+ <div class="feat flip"><div class="txt"><div class="num">02</div><h3>Kneeboard key search <span class="tag f">FREE</span></h3>
+  <p>Type a few letters, see the key. Wingman reads your own keybind file from the game folder, so the answer is your binding, not a default list.</p>
+  <ul><li>Search by action ("gear") or by key ("alt+f9")</li><li>Shows "not bound in game" when an action has no key</li><li>Updates by itself when you change a bind</li></ul></div>
+  <div class="shot"><img src="img/knee-nb.webp" alt="Kneeboard: searching power shows 29 real keybinds, two not bound in game"></div></div>
+
+ <div class="feat"><div class="txt"><div class="num">03</div><h3>On-screen telemetry: the Holo <span class="tag f">FREE</span></h3>
+  <p>A see-through gauge cluster over the game: G-forces in a cross, your travel direction, speed, altitude, gear and boost.</p>
+  <ul><li>G-cross inside or next to the travel bubble, your switch</li><li>Window sizes itself to what it shows</li><li>Live values from the telemetry bridge</li></ul></div>
+  <div class="shot"><img src="img/gcross.webp" alt="Holo G-cross telemetry"></div></div>
+
+ <div class="feat flip"><div class="txt"><div class="num">04</div><h3>Command Deck for the XENEON EDGE <span class="tag s">IN TESTING</span></h3>
+  <p>A touch deck on the Corsair XENEON EDGE strip. Tap a key, it sends your own saved keybind. It ships with the original carbon deck; the Holo glass look comes with it as an extra style, in any of 13 colour themes.</p>
+  <ul><li>Flight, combat, turret, salvage and utility pages</li><li>Free: the desktop version (a window on any screen)</li><li>Both looks included: the original carbon deck and the Holo glass style</li></ul></div>
+  <div class="shots2"><div class="shot"><img src="img/edge-carbon.webp" alt="Command Deck, the original carbon deck"><p class="scap">The original: carbon deck</p></div><div class="shot"><img src="img/edge-holo.webp" alt="Command Deck, Holo glass style"><p class="scap">Extra style included: Holo glass</p></div><div class="shot"><img class="closeup" src="img/edge-holo-closeup.webp" alt="Holo glass keys close up, honeycomb glass"><p class="scap">Close-up: honeycomb glass keys</p></div></div></div>
+
+ <div class="feat"><div class="txt"><div class="num">05</div><h3>iPad swipe pages <span class="tag f">FREE</span></h3>
+  <p>Put live telemetry on an iPad or tablet next to your stick. Swipe between ship, player, events and server pages.</p>
+  <ul><li>Opens in the tablet's browser, nothing to install there</li><li>Pick which pages you want in the swipe</li></ul></div>
+  <div class="shot"><img src="img/ipad.webp" alt="iPad telemetry page"></div></div>
+
+ <div class="feat flip"><div class="txt"><div class="num">06</div><h3>Large ship assisted takeoff <span class="tag s">IN TESTING</span></h3>
+  <p>A voice routine for big ships: you call it, the ship answers and presses the keys, and it waits for you before anything moves. Designed, not built yet. Needs VoiceAttack.</p>
+  <ul><li>Hangar and pad takeoff, ATC request included</li><li>Nothing moves until you say so</li></ul></div>
+  <div class="shot"><img src="img/takeoff.webp" alt="Large ship assisted takeoff flow chart"></div></div>
+</section>
+
+<section id="smart-citizen">
+ <div class="sc"><div>
+  <p class="kick">WORKS ALONGSIDE</p><h2 style="font-size:30px">Smart Citizen</h2>
+  <p><b>Smart Citizen</b> is made by <b>Osiris DevWorks</b>, not by us. It's free and open source (Apache-2.0). It improves the game's own text: item, ship and mission stats, mission tags, hauling routes and more.</p>
+  <p>S.C. Wingman sits next to it and shows some of its data, view only. Already installed? The Wingman installer finds it and skips this step.</p>
+  <p><b>It is highly recommended, as Smart Citizen is a valuable and indispensable tool.</b></p>
+  <p class="own">Smart Citizen and Osiris DevWorks were not involved in making S.C. Wingman. Errors in S.C. Wingman are ours: RAZ (the Star Citizen pilot and video maker behind S.C. Wingman) and Lux (the AI ship voice from his videos). <a href="mailto:raz@scwingman.com">raz@scwingman.com</a>.</p></div>
+  <div class="side"><a class="ghost" href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest">Get Smart Citizen (official page)</a><p style="margin:0;color:var(--dim);font-size:14px">github.com/Osiris-DevWorks/smart-citizen</p></div></div>
+</section>
+
+<section id="pricing">
+ <p class="kick">FREE</p><h2>Everything is free. For good.</h2><p class="sub">Two small extras cost $1.99 each.</p>
+ <div class="price">
+  <div class="pc fr"><h3>Free</h3><p class="pp">Download, use, share with your org. No key, no account.</p>
+   <div class="row"><span>S.C. Wingman side panel</span><span>$0</span></div><div class="row"><span>Tablet (browser or program)</span><span>$0</span></div><div class="row"><span>Holo on-screen telemetry</span><span>$0</span></div><div class="row"><span>Kneeboard + Builder</span><span>$0</span></div><div class="row"><span>Command Deck · desktop</span><span>$0</span></div><div class="row"><span>Live telemetry + iPad pages</span><span>$0</span></div></div>
+  <div class="pc"><h3>Two extras</h3><p class="pp">One-time price, for new buyers.</p>
+   <div class="row buyrow"><span>Spectre Cursor Pack</span><span>$1.99</span><a class="buy" data-buy="cursors" href="https://buy.stripe.com/aFa4gzcMLdAr2Bb95hgQE06" rel="noopener">Buy</a></div><div class="row buyrow"><span>Speech Petal</span><span>$1.99</span><span class="buy soon" data-buy="petals" aria-disabled="true">IN TESTING</span></div></div>
+ </div>
+</section>
+
+<section id="faq">
+ <p class="kick">FAQ</p><h2>Good questions.</h2><p class="sub">The ones pilots ask first.</p>
+ <div class="faq">
+  <div class="q"><h4>Does it touch the game?</h4><p>No. Wingman reads files (your keybinds, Smart Citizen's data) and shows them. It sends no keys and changes nothing in the game folder.</p></div>
+  <div class="q"><h4>Will it cost me frames?</h4><p>It's one small window at your screen edge that waits until you click a tab.</p></div>
+  <div class="q"><h4>Do I need Smart Citizen?</h4><p>Only for the Hangar tab, which shows Smart Citizen's ship data. Everything else works without it.</p></div>
+  <div class="q"><h4>Which screens does it fit?</h4><p>It reads your screen size and Windows scale on start and sizes itself; ultrawide included. You can change the strip and text size in Rig.</p></div>
+  <div class="q"><h4>Is it made by CIG?</h4><p>No. It's an unofficial fan tool, not affiliated with Cloud Imperium Games or Roberts Space Industries.</p></div>
+  <div class="q"><h4>Where do I report a bug?</h4><p>Email <a href="mailto:raz@scwingman.com">raz@scwingman.com</a> or ask RAZ, the maker, on the S.C. Wingman Discord.</p></div>
+ </div>
+</section>
+
+<section id="ai">
+ <div class="ai"><p class="kick" style="margin-bottom:8px">BUILT WITH AI TOOLS, SAID OPENLY</p>
+  <p><b>S.C. Wingman was built with the help of AI building tools.</b> Claude by Anthropic wrote code and designed pages. RAZ, the Star Citizen pilot who makes S.C. Wingman, designed, directed and tested everything. Patch notes say where AI found or fixed something.</p>
+  <p><b>Separately: no AI is downloaded or installed</b> with any S.C. Wingman tool.</p></div>
+</section>
+
+<div class="cta"><img src="img/w-icon.png" alt=""><h2>Fly with a wingman.</h2><p class="sub" style="margin:0 auto 26px">Free for Windows 10 / 11. No account needed.</p>
+ <div class="dl"><a class="big" href="#download"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download S.C. Wingman</a><a class="ghost" href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest">Get Smart Citizen</a></div></div>
+</div>
+
+<footer id="help"><div class="wrap fgrid">
+ <div><h5>S.C. WINGMAN</h5><p>Free tools for Star Citizen pilots and crews. Made by RAZ, a Star Citizen pilot and video maker.</p><p>CmdGlas is now S.C. Wingman. Same tools, same keys.</p></div>
+ <div><h5>TOOLS</h5><a href="#features">Side panel</a><a href="#features">Kneeboard</a><a href="#features">Holo telemetry</a><a href="#features">Command Deck</a></div>
+ <div><h5>DOWNLOADS</h5><a href="#download">S.C. Wingman</a><a href="https://cmdglas-keys.cmdglas-key-service.workers.dev/downloads">Download with key</a></div>
+ <div><h5>HELP</h5><a href="#faq">FAQ</a><a href="mailto:raz@scwingman.com">raz@scwingman.com</a><a href="#ai">Built with AI</a></div>
+ <div><h5>COMMUNITY</h5><a href="#help">Discord: ask RAZ, the maker</a><a href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest">Smart Citizen</a></div>
+</div>
+<div class="wrap fine">This is an unofficial Star Citizen fan tool, not affiliated with Cloud Imperium Games or Roberts Space Industries. Star Citizen is a trademark of Cloud Imperium Rights LLC. Smart Citizen belongs to Osiris DevWorks; Smart Citizen and Osiris DevWorks were not involved in making S.C. Wingman. Errors in S.C. Wingman are ours: RAZ (the Star Citizen pilot and video maker behind S.C. Wingman) and Lux (the AI ship voice from his videos). raz@scwingman.com.</div></footer>
+</body></html>
