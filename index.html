@@ -102,12 +102,13 @@ footer{margin:70px 0 0;border-top:1px solid var(--line);background:#03070c}
 
 :root{--bg:#0a1b31;--pan:#102540;--pan2:#15304f;--line:#28507a;--dim:#a9bccf}
 html,body{background:radial-gradient(ellipse at 50% 0%,#14345a 0%,#0a1b31 55%,#071426 100%) fixed,var(--bg)}
-body:before{content:"";position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08zM14 32.33V48.5' fill='none' stroke='%234fa3ff' stroke-opacity='.2' stroke-width='1'/%3E%3C/svg%3E");background-size:28px 48.5px;pointer-events:none;z-index:-1}
+
 header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,255,.25)!important}
 .hero:after{background:linear-gradient(90deg,rgba(10,27,49,.92) 0%,rgba(10,27,49,.6) 46%,rgba(10,27,49,.12) 100%)!important}
-.pc,.q,.sc,.screen,.ai{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08zM14 32.33V48.5' fill='none' stroke='%234fa3ff' stroke-opacity='.2' stroke-width='1'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(79,163,255,.06),rgba(79,163,255,0))!important;background-size:28px 48.5px,auto!important;border-color:var(--line)!important}
+.pc,.q,.sc,.screen,.ai{background-image:linear-gradient(180deg,rgba(79,163,255,.06),rgba(79,163,255,0))!important;background-size:auto!important;border-color:var(--line)!important}
 .shot img,.shots2 img{filter:brightness(1.22) contrast(1.08) saturate(1.06)}
 .shot img.closeup{filter:brightness(1.45) contrast(1.2) saturate(1.1)}
+.pnote{display:none;flex-direction:column;align-items:flex-start;gap:10px;max-width:520px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--pan)}.pnote p{margin:0;color:var(--txt);font-size:15px;line-height:1.45}.pnote .share{font-weight:600;font-size:15px;font-family:inherit;padding:9px 18px;border:0;border-radius:18px;background:var(--blue);color:#fff;cursor:pointer}.pnote .copied{color:var(--ok);font-size:14px}html.not-win .dl .big,html.not-win .dl .free,html.not-win .micro{display:none!important}html.not-win .pnote{display:flex}
 </style></head><body>
 <header><div class="wrap top"><img src="img/w-icon.png" alt=""><img class="wmk" src="img/wordmark.png" alt="S.C. Wingman">
 <nav><a href="#features">Features</a><a href="#smart-citizen">Smart Citizen</a><a href="#pricing">Free</a><a href="#faq">FAQ</a><a href="#help">Help</a></nav>
@@ -118,7 +119,7 @@ header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,2
   <img class="badge" src="img/w-icon.png" alt="S.C. Wingman">
   <h1>Your wingman<br>at the <span>screen edge.</span></h1>
   <p class="lead">Lists, calls, crew, ship parts and every keybind you own, one tab away. Free, built by a pilot for pilots.</p>
-  <div class="dl" id="download"><a class="big" href="#download"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download S.C. Wingman</a><span class="free">FREE</span></div>
+  <div class="dl" id="download"><div class="pnote"><p><b>S.C. Wingman runs on your Windows PC.</b> Open scwingman.com on your PC to download, or send yourself the link.</p><button type="button" class="share">Send me the link</button><span class="copied" hidden>Link copied</span></div><a class="big" href="#download"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download S.C. Wingman</a><span class="free">FREE</span></div>
   <p class="micro">Windows 10 / 11 · no account needed</p>
  </div>
  <div class="mock"><div class="screen"><img src="img/knee.webp" alt="S.C. Wingman Kneeboard tab: searching gear shows your own landing keys"></div>
@@ -209,7 +210,7 @@ header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,2
 </section>
 
 <div class="cta"><img src="img/w-icon.png" alt=""><h2>Fly with a wingman.</h2><p class="sub" style="margin:0 auto 26px">Free for Windows 10 / 11. No account needed.</p>
- <div class="dl"><a class="big" href="#download"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download S.C. Wingman</a><a class="ghost" href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest">Get Smart Citizen</a></div></div>
+ <div class="dl"><div class="pnote"><p><b>S.C. Wingman runs on your Windows PC.</b> Open scwingman.com on your PC to download, or send yourself the link.</p><button type="button" class="share">Send me the link</button><span class="copied" hidden>Link copied</span></div><a class="big" href="#download"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download S.C. Wingman</a><a class="ghost" href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest">Get Smart Citizen</a></div></div>
 </div>
 
 <footer id="help"><div class="wrap fgrid">
@@ -220,4 +221,15 @@ header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,2
  <div><h5>COMMUNITY</h5><a href="#help">Discord: ask RAZ, the maker</a><a href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest">Smart Citizen</a></div>
 </div>
 <div class="wrap fine">This is an unofficial Star Citizen fan tool, not affiliated with Cloud Imperium Games or Roberts Space Industries. Star Citizen is a trademark of Cloud Imperium Rights LLC. Smart Citizen belongs to Osiris DevWorks; Smart Citizen and Osiris DevWorks were not involved in making S.C. Wingman. Errors in S.C. Wingman are ours: RAZ (the Star Citizen pilot and video maker behind S.C. Wingman) and Lux (the AI ship voice from his videos). raz@scwingman.com.</div></footer>
+<script>
+/* v4l: S.C. Wingman is a Windows program. Phones, tablets (incl. iPad as "Macintosh" with touch), Macs and Linux get the "runs on your Windows PC" line + send-the-link, not Download. */
+(function () { var ua = navigator.userAgent || '', d = navigator.userAgentData, win = /Windows NT/.test(ua) && !/Windows Phone/.test(ua),
+  mobile = (d && d.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!win || mobile) { document.documentElement.classList.add('not-win'); Array.prototype.forEach.call(document.querySelectorAll('a.hbtn'), function (h) { h.textContent = 'Get the link'; }); }
+  var url = 'https://scwingman.com/', text = 'S.C. Wingman: free Star Citizen tools for my Windows PC';
+  Array.prototype.forEach.call(document.querySelectorAll('.pnote .share'), function (b) { if (!navigator.share) b.textContent = 'Copy the link';
+    b.onclick = function () { if (navigator.share) { navigator.share({ title: 'S.C. Wingman', text: text, url: url }).catch(function () {}); return; }
+      var ok = function () { var c = b.nextElementSibling; c.hidden = false; setTimeout(function () { c.hidden = true; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { window.prompt('Copy this link:', url); }); else window.prompt('Copy this link:', url); }; }); })();
+</script>
 </body></html>
