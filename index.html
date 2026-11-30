@@ -1,6 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>S.C. Wingman - free tools for Star Citizen pilots</title>
 <meta name="description" content="S.C. Wingman: a free side panel, kneeboard key search, on-screen telemetry and touch decks for Star Citizen. Works alongside Smart Citizen. Unofficial fan tool.">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0a1b31">
+<meta property="og:type" content="website"><meta property="og:site_name" content="S.C. Wingman"><meta property="og:url" content="https://scwingman.com/"><meta property="og:title" content="S.C. Wingman - free tools for Star Citizen pilots"><meta property="og:description" content="A free side panel, kneeboard key search, on-screen telemetry and touch decks for Star Citizen. Works alongside Smart Citizen. Unofficial fan tool."><meta property="og:image" content="https://scwingman.com/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="S.C. Wingman: two ships in a blue eclipse ring">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="S.C. Wingman - free tools for Star Citizen pilots"><meta name="twitter:image" content="https://scwingman.com/img/og-image.png">
+<!-- HOMEPAGE v4 (chat 2, 29 NOV evening, STAGED - not published). Thomas: "The homepage looks too basic. put more effort into it".
+     Ideas taken from real samples (looked up 29 NOV): Outplayed = FREE badge + microcopy under the button, product mockup in the hero, numbered 01/02/03 feature blocks, FAQ that answers real worries, closing CTA;
+     Medal = stat row with big numbers, specific reassurance; CurseForge = short headline, "Windows only" stated plainly, download block repeated at the bottom;
+     Overwolf = trust row under the hero, card sections, 5-column footer; Porofessor = main action in the first screen, non-endorsement line in the footer.
+     Prices = his D1 order. Downloads stay "after testing" until org wave 1 is done. Pictures = real finals from 29 NOV (no mock data except where marked SAMPLE). -->
 <style>
 :root{--bg:#04080e;--pan:#0b131e;--pan2:#0f1b2a;--line:#1c3350;--blue:#3d8fe0;--blue1:#4fa3ff;--blue2:#9fc8ff;--txt:#e9eef5;--dim:#9aa9ba;--ok:#3ddc84;--warn:#ffb000}
 *{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.6 'Segoe UI',system-ui,sans-serif}
@@ -8,14 +16,14 @@ a{color:var(--blue2);text-decoration:none}a:hover{text-decoration:underline}
 img{display:block;max-width:100%}
 .hgrid>*,.feat>*,.stats>*,.sc>*,.price>*,.faq>*,.duo>*,.fgrid>*{min-width:0}body{overflow-x:hidden}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-
+/* header */
 header{position:sticky;top:0;z-index:5;background:rgba(4,8,14,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(28,51,80,.7)}
 .top{display:flex;align-items:center;gap:14px;height:66px}
 .top img{width:34px;height:34px;border-radius:50%}
 .wm{font:600 17px 'Segoe UI';letter-spacing:4px;color:#fff;white-space:nowrap}.wm span{color:var(--blue1)}
 nav{margin-left:auto;display:flex;gap:24px;font-size:14.5px}nav a{color:var(--dim)}nav a:hover{color:#fff;text-decoration:none}
 .hbtn{margin-left:18px;padding:8px 18px;border-radius:22px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
-
+/* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero:before{content:'';position:absolute;inset:0;background:url(img/limb.webp) center 78%/cover no-repeat;opacity:.9}
 .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,8,14,.96) 0%,rgba(4,8,14,.75) 46%,rgba(4,8,14,.2) 100%)}
@@ -29,18 +37,18 @@ nav{margin-left:auto;display:flex;gap:24px;font-size:14.5px}nav a{color:var(--di
 .free{padding:4px 12px;border-radius:20px;border:1px solid #1d6a43;background:rgba(61,220,132,.1);color:var(--ok);font-size:13px;font-weight:600;letter-spacing:1px}
 .micro{margin:12px 2px 0;color:var(--dim);font-size:14px}
 .ghost{padding:14px 24px;border-radius:30px;border:1px solid var(--blue);color:var(--blue2);font-size:16px}
-
+/* hero mockup: the real Wingman drawer at a screen edge */
 .mock{position:relative;justify-self:end;width:100%;max-width:520px}
 .screen{border-radius:18px;border:1px solid #27476d;background:rgba(6,12,20,.55);padding:18px 0 18px 18px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(79,163,255,.05)}
 .screen img{border-radius:10px 0 0 10px}
 .cap{position:absolute;left:-12px;bottom:-16px;background:var(--pan2);border:1px solid var(--line);border-radius:14px;padding:9px 14px;font-size:13.5px;color:var(--dim)}.cap b{color:#fff;font-weight:600}
-
+/* trust + stat row */
 .trust{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;justify-content:center;padding:22px 0;color:var(--dim);font-size:14.5px;border-bottom:1px solid var(--line)}
 .trust b{color:#fff;font-weight:600}.trust i{font-style:normal;color:var(--blue1)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:56px 0 10px}
 .stat{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .stat b{display:block;font:700 40px/1.1 'Segoe UI';color:#fff}.stat b small{font-size:20px;color:var(--blue1)}.stat span{color:var(--dim);font-size:14.5px}
-
+/* sections */
 section{padding:56px 0 10px}
 .kick{font:600 13px 'Segoe UI';letter-spacing:3px;color:var(--blue1);margin:0 0 10px}
 h2{margin:0 0 12px;font:700 36px/1.15 'Segoe UI';letter-spacing:-.3px}
@@ -57,13 +65,13 @@ h2{margin:0 0 12px;font:700 36px/1.15 'Segoe UI';letter-spacing:-.3px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:1px;vertical-align:4px}
 .tag.f{color:var(--ok);border:1px solid #1d6a43;background:rgba(61,220,132,.08)}.tag.p{color:var(--blue2);border:1px solid #2a5d93;background:rgba(79,163,255,.08)}.tag.s{color:var(--warn);border:1px solid #6b5212;background:rgba(255,176,0,.07)}
-
+/* smart citizen */
 .sc{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,#0d1828,#0a121d);border:1px solid var(--line);border-radius:22px;padding:30px 34px}
 .sc p{margin:0 0 10px;color:#bdc9d6}.sc b{color:#fff;font-weight:600}.sc .own{color:#fff;margin-top:14px}
 .sc .side{background:rgba(4,8,14,.5);border:1px solid var(--line);border-radius:16px;padding:20px}
 .sc .side .ghost{display:inline-block;margin-bottom:10px}
-
-.row.buyrow{align-items:center}.row.buyrow span:first-child{flex:1}.row .buy{padding:6px 18px;border-radius:18px;background:var(--blue);color:#fff;font-weight:600;font-size:14px;text-decoration:none}.row .buy.soon{background:transparent;border:1px solid #ffb000;color:#ffb000;font-size:13px;letter-spacing:.3px;padding:5px 14px;cursor:default} 
+/* price cards */
+.row.buyrow{align-items:center}.row.buyrow span:first-child{flex:1}.row .buy{padding:6px 18px;border-radius:18px;background:var(--blue);color:#fff;font-weight:600;font-size:14px;text-decoration:none}.row .buy.soon{background:transparent;border:1px solid #ffb000;color:#ffb000;font-size:13px;letter-spacing:.3px;padding:5px 14px;cursor:default} /* 30 NOV: Buy goes straight to Stripe checkout (no shop page between); Petal $1.99 link not made yet */
 
 .price{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .pc{background:var(--pan);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
@@ -71,11 +79,11 @@ h2{margin:0 0 12px;font:700 36px/1.15 'Segoe UI';letter-spacing:-.3px}
 .pc.fr{border-color:#1d5c3b;background:linear-gradient(180deg,rgba(61,220,132,.06),var(--pan) 40%)}
 .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(28,51,80,.7);font-size:15.5px}.row span:last-child{color:#fff;white-space:nowrap;font-weight:600}.row.mut span:last-child{color:var(--dim);font-weight:400}
 .paused{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:rgba(255,176,0,.07);border:1px solid #5b4612;color:#e9d6a8;font-size:14.5px}
-
+/* faq */
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .q{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .q h4{margin:0 0 6px;font:600 17px 'Segoe UI'}.q p{margin:0;color:var(--dim);font-size:15px}
-
+/* ai + cta */
 .ai{background:var(--pan);border:1px solid var(--line);border-left:4px solid var(--blue1);border-radius:20px;padding:24px 28px}
 .ai p{margin:0 0 8px;color:#bdc9d6}.ai p:last-child{margin:0}.ai b{color:#fff;font-weight:600}
 .cta{margin:64px 0 0;text-align:center;padding:60px 28px;border-radius:26px;border:1px solid #23415f;background:radial-gradient(ellipse at 50% 120%,rgba(79,163,255,.28),transparent 60%),#08101a}
@@ -85,7 +93,7 @@ footer{margin:70px 0 0;border-top:1px solid var(--line);background:#03070c}
 .fgrid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:28px;padding:44px 0 26px;font-size:14.5px}
 .fgrid h5{margin:0 0 10px;font:600 13px 'Segoe UI';letter-spacing:2px;color:#fff}.fgrid a,.fgrid p{display:block;color:var(--dim);margin:0 0 7px}
 .fine{border-top:1px solid rgba(28,51,80,.6);padding:18px 0 34px;color:#7d8b9b;font-size:13px}
-
+/* phone */
 @media (max-width:860px){
  .wrap{padding:0 18px}nav{display:none}.hbtn{margin-left:auto}
  .hgrid{grid-template-columns:1fr;gap:34px;padding-top:44px;padding-bottom:56px}.hero h1{font-size:40px}.lead{font-size:17px}.badge{width:76px;height:76px}
@@ -99,16 +107,51 @@ footer{margin:70px 0 0;border-top:1px solid var(--line);background:#03070c}
 }
 .top img.wmk{width:auto;height:26px;border-radius:0}
 
-
+/* BRIGHTER + HONEYCOMB (30 NOV, Thomas: "i also cant see the honeycomb in the homepage. it looks very dark as well"). RSI deep blue base, subtle honeycomb texture, brighter deck pictures. */
 :root{--bg:#0a1b31;--pan:#102540;--pan2:#15304f;--line:#28507a;--dim:#a9bccf}
 html,body{background:radial-gradient(ellipse at 50% 0%,#14345a 0%,#0a1b31 55%,#071426 100%) fixed,var(--bg)}
-
+/* v4l: no page honeycomb (only the deck / Holo pictures have it) */
 header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,255,.25)!important}
 .hero:after{background:linear-gradient(90deg,rgba(10,27,49,.92) 0%,rgba(10,27,49,.6) 46%,rgba(10,27,49,.12) 100%)!important}
 .pc,.q,.sc,.screen,.ai{background-image:linear-gradient(180deg,rgba(79,163,255,.06),rgba(79,163,255,0))!important;background-size:auto!important;border-color:var(--line)!important}
 .shot img,.shots2 img{filter:brightness(1.22) contrast(1.08) saturate(1.06)}
-.shot img.closeup{filter:none} 
+.shot img.closeup{filter:none}
+/* 64e (30 NOV, Thomas: "the closeup honeycomb doesn't display the honeycomb correctly ... the pill they sit inside ... too basic, too simple"):
+   picture = a real 2x render of 6 Holo glass keys (honeycomb cells ~19 px on the page, saved lossless so the lines stay sharp);
+   frame = a Holo plate: double rim + glow, faint honeycomb plate, header rail with notch tab, corner brackets, side lights, inset picture well, grille ticks. */
+.shot.hx{position:relative;padding:0 16px;border:2px solid #35a8ff;border-radius:24px;background:radial-gradient(80% 26% at 50% 0,rgba(120,190,255,.16),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='24'%3E%3Cpath d='M7 0l7 4v8l-7 4-7-4V4z M7 16v8' fill='none' stroke='%2360b5ff' stroke-opacity='.16' stroke-width='.75'/%3E%3C/svg%3E") 0 0/14px 24px,linear-gradient(#0b1626,#03070d);
+ box-shadow:inset 0 0 0 5px #050d18,inset 0 0 0 6px rgba(53,168,255,.45),inset 0 0 24px rgba(31,158,255,.22),0 0 4px rgba(255,255,255,.45),0 0 14px #1f9eff,0 0 34px rgba(31,158,255,.35),0 4px 0 #0e2c4a,0 8px 0 #071827,0 24px 54px rgba(0,0,0,.6)}
+.shot.hx:before{content:'';position:absolute;inset:12px;border-radius:14px;pointer-events:none;background:linear-gradient(#9fd0ff,#9fd0ff) 0 0/14px 2px no-repeat,linear-gradient(#9fd0ff,#9fd0ff) 0 0/2px 14px no-repeat,linear-gradient(#9fd0ff,#9fd0ff) 100% 0/14px 2px no-repeat,linear-gradient(#9fd0ff,#9fd0ff) 100% 0/2px 14px no-repeat,linear-gradient(#9fd0ff,#9fd0ff) 0 100%/14px 2px no-repeat,linear-gradient(#9fd0ff,#9fd0ff) 0 100%/2px 14px no-repeat,linear-gradient(#9fd0ff,#9fd0ff) 100% 100%/14px 2px no-repeat,linear-gradient(#9fd0ff,#9fd0ff) 100% 100%/2px 14px no-repeat;opacity:.85}
+.shot.hx:after{content:'';position:absolute;top:50%;left:-2px;right:-2px;height:84px;margin-top:-42px;pointer-events:none;background:linear-gradient(#bfe3ff,#35a8ff) 0 0/3px 100% no-repeat,linear-gradient(#bfe3ff,#35a8ff) 100% 0/3px 100% no-repeat;filter:drop-shadow(0 0 6px #1f9eff)}
+.shot.hx .hxbar{position:relative;display:flex;justify-content:space-between;align-items:center;margin:0 -16px 12px;padding:15px 44px 11px;border-bottom:1px solid rgba(53,168,255,.35);background:linear-gradient(rgba(53,168,255,.12),transparent);border-radius:22px 22px 0 0;font:700 11px/1 Oxanium,'Segoe UI',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#7fb3ec}
+.shot.hx .hxbar i{position:absolute;left:50%;top:-2px;width:120px;margin-left:-60px;height:16px;border:2px solid #35a8ff;border-top:0;border-radius:0 0 12px 12px;background:#06101e;box-shadow:0 4px 10px rgba(31,158,255,.35)}
+.shot.hx .hxbar i:before{content:'';position:absolute;left:50%;top:5px;width:44px;margin-left:-22px;height:2.5px;background:linear-gradient(#fff,#fff) 0 0/16px 100% no-repeat,linear-gradient(#fff,#fff) 50% 0/8px 100% no-repeat,linear-gradient(#fff,#fff) 100% 0/16px 100% no-repeat;filter:drop-shadow(0 0 3px #9fd0ff)}
+.shot.hx .hxwell{position:relative;border:1.5px solid #17345a;border-radius:16px;padding:6px;background:rgba(6,16,30,.75);box-shadow:inset 0 0 16px rgba(0,0,0,.8),0 0 0 1px rgba(53,168,255,.18)}
+.shot.hx img{display:block;width:100%;height:auto;border-radius:11px}
+.shot.hx .scap{border-top:0;text-align:center;font:700 13px/1 Oxanium,'Segoe UI',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#9fd0ff;padding:16px 10px 30px;text-shadow:0 0 6px rgba(40,157,255,.7);background:repeating-linear-gradient(90deg,rgba(159,208,255,.6) 0 2px,transparent 2px 6px) 50% calc(100% - 14px)/72px 4px no-repeat}
+@media (max-width:520px){.shot.hx .scap{font-size:11.5px;letter-spacing:2px}.shot.hx .hxbar{font-size:10px;letter-spacing:2px;padding-left:36px;padding-right:36px}}
+.artcall{margin:12px 2px 0;font-size:14px;line-height:1.5;color:#9fb6cc}.artcall a{color:var(--blue,#4fa3ff)}.artcall .sig{color:#7fb3ec;font-weight:700;letter-spacing:1px;margin-left:4px}.artcall .sig:before{content:"— "}
 .pnote{display:none;flex-direction:column;align-items:flex-start;gap:10px;max-width:520px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--pan)}.pnote p{margin:0;color:var(--txt);font-size:15px;line-height:1.45}.pnote .share{font-weight:600;font-size:15px;font-family:inherit;padding:9px 18px;border:0;border-radius:18px;background:var(--blue);color:#fff;cursor:pointer}.pnote .copied{color:var(--ok);font-size:14px}html.not-win .dl .big,html.not-win .dl .free,html.not-win .micro{display:none!important}html.not-win .pnote{display:flex}
+.why{max-width:640px;margin:-4px 0 28px;text-align:left;padding-left:14px;border-left:3px solid var(--blue);font-size:17px;line-height:1.55;color:var(--txt)}.why b{color:#fff}.why span{display:block;margin-top:6px;font-size:13px;letter-spacing:3px;font-weight:700;color:#9fc8ff}
+@media (max-width:600px){.row.buyrow.edge{flex-wrap:wrap;row-gap:8px}.row.buyrow.edge>span:first-child{flex:1 0 100%}.row.buyrow.edge>span:nth-child(2){margin-left:0;margin-right:auto}} /* v4n: EDGE row on phones = name full width, then "Elgato store · IN TESTING" */
+.cmp2{max-width:860px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--pan)}.cr{display:grid;grid-template-columns:1fr 120px 150px;align-items:center;border-top:1px solid rgba(40,80,122,.55)}.cr.hd{border-top:0;background:rgba(10,27,49,.6)}.cf{padding:12px 16px;font-size:15.5px;color:var(--txt)}.cf b{display:block;color:#fff;font-size:16px}.cf small{display:block;margin-top:3px;color:var(--dim);font-size:13.5px;line-height:1.4}.ch{padding:12px 8px;text-align:center;font-weight:700;font-size:14px;color:#fff;line-height:1.25}.ch span{font-weight:500;font-size:12px;color:var(--dim)}.ch.e{color:#9fc8ff}.cr.up{background:linear-gradient(90deg,rgba(79,163,255,.10),rgba(79,163,255,.02))}.cr.up .ck.y{color:#3ddc84}.ck{text-align:center;font-size:20px;font-weight:700}.ck.y{color:#9fc8ff}.ck.n{color:#5d6f84}.cg{padding:10px 16px 6px;font-weight:700;font-size:12px;letter-spacing:2.5px;color:#7fb3ec;border-top:1px solid rgba(40,80,122,.55)}.thanks{margin:14px 0 0;color:var(--dim);font-size:14.5px}@media (max-width:600px){.cr{grid-template-columns:1fr 62px 78px}.cf{padding:10px 10px;font-size:14.5px}.cf small{font-size:12.5px}.ch{font-size:12px;padding:10px 4px}.ch span{font-size:10.5px}.ck{font-size:18px}}
+/* v4n #71c (30 NOV): premium paid card. Every product = its own glass tile, same-width buttons, symmetric on phones. #elgato-buy gets the Elgato store link when Thomas gives it (then: href + remove .soon + text "Buy on Elgato") */
+.pc.paid{position:relative;background:linear-gradient(160deg,#16345a 0%,#0f2440 45%,#0b1a2e 100%);border:1px solid #3a78c0;box-shadow:0 0 0 1px rgba(79,163,255,.15),0 24px 60px -24px rgba(61,143,224,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.pc.paid h3{display:flex;align-items:center;gap:10px}.pc.paid .pt{font:700 11px 'Segoe UI';letter-spacing:2px;color:var(--blue2);border:1px solid #2a5d93;background:rgba(79,163,255,.1);border-radius:20px;padding:3px 10px}
+.x{display:grid;grid-template-columns:1fr auto 132px;gap:14px;align-items:center;margin-top:10px;padding:14px 16px;border-radius:16px;border:1px solid rgba(79,163,255,.28);background:linear-gradient(180deg,rgba(79,163,255,.12),rgba(8,20,38,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.x .xn{font-weight:600;font-size:16px;color:#fff}.x .xn small{display:block;margin-top:3px;color:var(--dim);font-weight:400;font-size:13px;line-height:1.45}
+.x .xp{font:700 18px 'Segoe UI';color:#fff;white-space:nowrap;text-align:right}.x.edge .xp{font-size:14px;font-weight:600;color:var(--blue2)}
+.x .xb{display:block;text-align:center;padding:9px 0;border-radius:22px;background:linear-gradient(180deg,#5aa9ff,#2f7fd6);color:#fff;font-weight:700;font-size:14px;letter-spacing:.3px;text-decoration:none;box-shadow:0 6px 18px -8px rgba(79,163,255,.8)}
+.x .xb.soon{background:rgba(255,176,0,.06);border:1px solid #ffb000;color:#ffb000;font-size:12.5px;padding:8px 0;box-shadow:none;cursor:default}
+@media (max-width:600px){.x{grid-template-columns:1fr 132px;grid-template-areas:"n n" "p b";row-gap:10px}.x .xn{grid-area:n}.x .xp{grid-area:p;text-align:left}.x .xb{grid-area:b}}
+/* v4n #71 (30 NOV, Thomas: "animate the two ships and have them move left and right very calmnly"): his W icon split into ring + 2 ship layers (his own pixels, nothing redrawn); each ship drifts left-right slowly, out of step */
+.wfly{position:relative;overflow:hidden;background:#000}.wfly img{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:auto} /* 87 (30 NOV): layers cut from his 2000 px original, pre-shrunk sharp to 96/192/288/384 px so the browser draws them 1:1 */
+.wfly .s1{position:absolute;inset:0;animation:wdrift 10s ease-in-out infinite alternate;will-change:transform}
+.wfly .ex{position:absolute;width:7.5%;height:19%;transform:translateX(-50%) scaleY(1);transform-origin:50% 0;border-radius:50%;mix-blend-mode:screen;pointer-events:none;background:radial-gradient(ellipse 50% 60% at 50% 8%,rgba(235,245,255,.95),rgba(90,170,255,.75) 30%,rgba(30,110,255,.28) 62%,rgba(20,80,255,0) 100%);animation:wex 1.25s ease-in-out infinite}
+.wfly .e1{left:38.3%;top:57.6%}.wfly .e2{left:64.5%;top:64.4%;height:16.5%;animation-duration:2s;animation-delay:-.7s}
+@keyframes wex{0%,100%{opacity:.55;transform:translateX(-50%) scaleY(.9)}23%{opacity:.85;transform:translateX(-50%) scaleY(1.08)}41%{opacity:.62;transform:translateX(-50%) scaleY(.95)}64%{opacity:.95;transform:translateX(-50%) scaleY(1.14)}82%{opacity:.68;transform:translateX(-50%) scaleY(.97)}} /* 71W v4 (30 NOV): exhaust flicker, Thomas "a little bit of animation or illusion" */ /* 30 NOV night: both ships in ONE layer, moving together, so no wing can split (Thomas: "broken wings") */
+@keyframes wdrift{from{transform:translateX(-2.6%)}to{transform:translateX(2.6%)}}
+@media (prefers-reduced-motion:reduce){.wfly img,.wfly .s1,.wfly .ex{animation:none!important}}
 </style></head><body>
 <header><div class="wrap top"><img src="img/w-icon.png" alt=""><img class="wmk" src="img/wordmark.png" alt="S.C. Wingman">
 <nav><a href="#features">Features</a><a href="#smart-citizen">Smart Citizen</a><a href="#pricing">Free</a><a href="#faq">FAQ</a><a href="#help">Help</a></nav>
@@ -116,7 +159,7 @@ header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,2
 
 <div class="hero"><div class="wrap hgrid">
  <div>
-  <img class="badge" src="img/w-icon.png" alt="S.C. Wingman">
+  <div class="badge wfly" role="img" aria-label="S.C. Wingman"><img src="img/w-ring-192.png" srcset="img/w-ring-96.png 1x, img/w-ring-192.png 2x, img/w-ring-288.png 3x, img/w-ring-384.png 4x" alt=""><div class="s1"><img src="img/w-ships-192.png" srcset="img/w-ships-96.png 1x, img/w-ships-192.png 2x, img/w-ships-288.png 3x, img/w-ships-384.png 4x" alt=""><i class="ex e1"></i><i class="ex e2"></i></div></div>
   <h1>Your wingman<br>at the <span>screen edge.</span></h1>
   <p class="lead">Lists, calls, crew, ship parts and every keybind you own, one tab away. Free, built by a pilot for pilots.</p>
   <div class="dl" id="download"><div class="pnote"><p><b>S.C. Wingman runs on your Windows PC.</b> Open scwingman.com on your PC to download, or send yourself the link.</p><button type="button" class="share">Send me the link</button><span class="copied" hidden>Link copied</span></div><a class="big" href="#download"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download S.C. Wingman</a><span class="free">FREE</span></div>
@@ -148,17 +191,17 @@ header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,2
  <div class="feat flip"><div class="txt"><div class="num">02</div><h3>Kneeboard key search <span class="tag f">FREE</span></h3>
   <p>Type a few letters, see the key. Wingman reads your own keybind file from the game folder, so the answer is your binding, not a default list.</p>
   <ul><li>Search by action ("gear") or by key ("alt+f9")</li><li>Shows "not bound in game" when an action has no key</li><li>Updates by itself when you change a bind</li></ul></div>
-  <div class="shot"><img src="img/knee-nb.webp" alt="Kneeboard: searching power shows 29 real keybinds, two not bound in game"></div></div>
+  <div class="shot"><img src="img/knee-nb.webp" alt="Kneeboard: searching power shows 29 real keybinds, two not bound in game"><img src="img/keys-change.webp" width="885" height="485" loading="lazy" style="margin-top:14px;width:100%;height:auto" alt="Animation recorded from the app: four landing keys change in the keybind file and the four rows update and glow blue"><p class="scap">Recorded from the app: save new binds in the game and the changed keys light up</p></div></div>
 
  <div class="feat"><div class="txt"><div class="num">03</div><h3>On-screen telemetry: the Holo <span class="tag f">FREE</span></h3>
-  <p>A see-through gauge cluster over the game: G-forces in a cross, your travel direction, speed, altitude, gear and boost.</p>
-  <ul><li>G-cross inside or next to the travel bubble, your switch</li><li>Window sizes itself to what it shows</li><li>Live values from the telemetry bridge</li></ul></div>
-  <div class="shot"><img src="img/gcross.webp" alt="Holo G-cross telemetry"></div></div>
+  <p>A see-through gauge cluster over the game: two travel dials with a drawn ship, plus speed, altitude, gear and boost.</p>
+  <ul><li>Side view of the ship shows climb and dive, the tail-end view shows bank</li><li>Window sizes itself to what it shows</li><li>Live values from the telemetry bridge</li></ul></div>
+  <div class="shotw"><div class="shot"><picture><source media="(max-width:600px)" srcset="img/holo-drawn-phone.webp"><img src="img/holo-drawn.webp" alt="Holo telemetry with our filled drawn ship: side view for climb and dive, tail-end view for bank (sample data)"></picture></div><p class="artcall">Can you draw a better ship? We'd love a side view and a rear view of one craft, your own work, simple shapes. If we use it, your name goes in the credits. <a class="artcall-link" href="#" hidden>How to send it</a> <span class="sig">RAZ</span></p></div></div><!-- 78L (30 NOV, Thomas: "use it but put a note for help from community"): artcall-link stays hidden until the place for the call is picked (Q-ART1); then set href and remove hidden. -->
 
  <div class="feat flip"><div class="txt"><div class="num">04</div><h3>Command Deck for the XENEON EDGE <span class="tag s">IN TESTING</span></h3>
-  <p>A touch deck on the Corsair XENEON EDGE strip. Tap a key, it sends your own saved keybind. It ships with the original carbon deck; the Holo glass look comes with it as an extra style, in any of 13 colour themes.</p>
-  <ul><li>Flight, combat, turret, salvage and utility pages</li><li>Free: the desktop version (a window on any screen)</li><li>Both looks included: the original carbon deck and the Holo glass style</li></ul></div>
-  <div class="shots2"><div class="shot"><img src="img/edge-carbon.webp" alt="Command Deck, the original carbon deck"><p class="scap">The original: carbon deck</p></div><div class="shot"><img src="img/edge-holo.webp" alt="Command Deck, Holo glass style"><p class="scap">Extra style included: Holo glass</p></div><div class="shot"><img class="closeup" src="img/edge-holo-closeup.webp" alt="Holo glass keys close up, honeycomb glass"><p class="scap">Close-up: honeycomb glass keys</p></div></div></div>
+  <p>A touch deck on the Corsair XENEON EDGE strip. Tap a key, it sends your own saved keybind. Both versions have the original carbon deck and the still Holo glass look in 13 colour themes. The animated looks are only in the XENEON EDGE version.</p>
+  <ul><li>Flight, combat, turret, salvage and utility pages</li><li>Free: the desktop version (a window on any screen)</li><li>The XENEON EDGE version, with official Elgato support, is sold on the Elgato store (IN TESTING). It adds Edge touch layouts, animated looks, one-click install and updates, ship profiles, new pages a week early and an Edge Supporter role. <a href="#compare">See the comparison</a></li><li>Both looks included: the original carbon deck and the Holo glass style</li></ul></div>
+  <div class="shots2"><div class="shot"><img src="img/edge-carbon.webp" alt="Command Deck, the original carbon deck"><p class="scap">The original: carbon deck</p></div><div class="shot"><img src="img/edge-holo.webp" alt="Command Deck, Holo glass style"><p class="scap">Extra style included: Holo glass</p></div><div class="shot hx"><div class="hxbar"><span>Holo glass</span><i></i><span>Command Deck</span></div><div class="hxwell"><img class="closeup" src="img/edge-holo-closeup-64f.webp" width="1094" height="620" alt="Holo glass keys close up, honeycomb glass"></div><p class="scap">Close-up: honeycomb glass keys</p></div></div></div>
 
  <div class="feat"><div class="txt"><div class="num">05</div><h3>iPad swipe pages <span class="tag f">FREE</span></h3>
   <p>Put live telemetry on an iPad or tablet next to your stick. Swipe between ship, player, events and server pages.</p>
@@ -182,15 +225,25 @@ header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,2
 </section>
 
 <section id="pricing">
- <p class="kick">FREE</p><h2>Everything is free. For good.</h2><p class="sub">Two small extras cost $1.99 each.</p>
+ <p class="kick">FREE</p><h2>The tools are free. For good.</h2><p class="sub">Two small extras cost $1.99 each, and the XENEON EDGE deck with official Elgato support is sold on the Elgato store.</p>
+ <p class="why"><b>Why is all this free?</b> &ldquo;Let&rsquo;s make it free, because this is exactly what I could&rsquo;ve used when I first started playing Star Citizen, especially because I love information.&rdquo; <span>RAZ</span></p>
  <div class="price">
   <div class="pc fr"><h3>Free</h3><p class="pp">Download, use, share with your org. No key, no account.</p>
-   <div class="row"><span>S.C. Wingman side panel</span><span>$0</span></div><div class="row"><span>Tablet (browser or program)</span><span>$0</span></div><div class="row"><span>Holo on-screen telemetry</span><span>$0</span></div><div class="row"><span>Kneeboard + Builder</span><span>$0</span></div><div class="row"><span>Command Deck · desktop</span><span>$0</span></div><div class="row"><span>Live telemetry + iPad pages</span><span>$0</span></div></div>
-  <div class="pc"><h3>Two extras</h3><p class="pp">One-time price, for new buyers.</p>
-   <div class="row buyrow"><span>Spectre Cursor Pack</span><span>$1.99</span><a class="buy" data-buy="cursors" href="https://buy.stripe.com/aFa4gzcMLdAr2Bb95hgQE06" rel="noopener">Buy</a></div><div class="row buyrow"><span>Speech Petal</span><span>$1.99</span><span class="buy soon" data-buy="petals" aria-disabled="true">IN TESTING</span></div></div>
+   <div class="row"><span>S.C. Wingman side panel</span><span>$0</span></div><div class="row"><span>Holo on-screen telemetry</span><span>$0</span></div><div class="row"><span>Kneeboard + Builder</span><span>$0</span></div><div class="row"><span>Command Deck · desktop</span><span>$0</span></div><div class="row"><span>Live telemetry + iPad pages</span><span>$0</span></div></div>
+  <div class="pc paid"><h3>Paid extras <span class="pt">ONE-TIME</span></h3><p class="pp">Pay once, keep it. Every paid extra sits on top of the free tools.</p>
+   <div class="x"><div class="xn">Spectre Cursor Pack</div><div class="xp">$1.99</div><a class="xb" data-buy="cursors" href="https://buy.stripe.com/aFa4gzcMLdAr2Bb95hgQE06" rel="noopener">Buy</a></div>
+   <div class="x"><div class="xn">Speech Petal</div><div class="xp">$1.99</div><span class="xb soon" data-buy="petals" aria-disabled="true">IN TESTING</span></div>
+   <div class="x edge"><div class="xn">Command Deck for XENEON EDGE<small>Official Elgato support · adds 6 extras on top of the free desktop deck (<a href="#compare">compare</a>)</small></div><div class="xp">Elgato store</div><a class="xb soon" id="elgato-buy" data-elgato="" aria-disabled="true">IN TESTING</a></div>
  </div>
 </section>
 
+<section id="compare">
+ <p class="kick">COMMAND DECK</p><h2>Free desktop deck vs the XENEON EDGE deck</h2><p class="sub">The free desktop deck keeps everything it has. The XENEON EDGE version, sold on the Elgato store, adds these on top.</p>
+ <div class="cmp2"><div class="cr hd"><div class="cf"></div><div class="ch">Desktop<br><span>free</span></div><div class="ch e">XENEON EDGE<br><span>Elgato store · IN TESTING</span></div></div>
+  <div class="cg">ONLY IN THE XENEON EDGE VERSION</div><div class="cr up"><div class="cf"><b>Edge touch layouts</b><small>Full-width pages, swipe between pages, press and hold a key for a second action.</small></div><span class="ck n">—</span><span class="ck y">✓</span></div><div class="cr up"><div class="cf"><b>Animated looks</b><small>Moving Holo glass, honeycomb shimmer and ready-made Raz palette presets.</small></div><span class="ck n">—</span><span class="ck y">✓</span></div><div class="cr up"><div class="cf"><b>One-click install + updates</b><small>Installs and updates itself through the Elgato store, with official Elgato support.</small></div><span class="ck n">—</span><span class="ck y">✓</span></div><div class="cr up"><div class="cf"><b>Ship profiles</b><small>The deck switches pages when you sit in a different ship (live telemetry).</small></div><span class="ck n">—</span><span class="ck y">✓</span></div><div class="cr up"><div class="cf"><b>New pages a week early</b><small>New deck pages reach Elgato buyers one week before the free version.</small></div><span class="ck n">—</span><span class="ck y">✓</span></div><div class="cr up"><div class="cf"><b>Edge Supporter role</b><small>A supporter role on the S.C. Wingman Discord, and our thanks on this site.</small></div><span class="ck n">—</span><span class="ck y">✓</span></div>
+  <div class="cg">BOTH INCLUDE</div><div class="cr"><div class="cf">Flight, combat, turret, salvage and utility pages</div><span class="ck y">✓</span><span class="ck y">✓</span></div><div class="cr"><div class="cf">Sends your own saved keybinds</div><span class="ck y">✓</span><span class="ck y">✓</span></div><div class="cr"><div class="cf">Eject and Self Destruct keys (hold to send)</div><span class="ck y">✓</span><span class="ck y">✓</span></div><div class="cr"><div class="cf">Original carbon deck look</div><span class="ck y">✓</span><span class="ck y">✓</span></div><div class="cr"><div class="cf">Holo glass look (still), 13 colour themes</div><span class="ck y">✓</span><span class="ck y">✓</span></div><div class="cr"><div class="cf">Free S.C. Wingman tools alongside it</div><span class="ck y">✓</span><span class="ck y">✓</span></div></div>
+ <p class="thanks">To everyone who buys the Edge deck: thank you. You keep the free tools free.</p>
+</section>
 <section id="faq">
  <p class="kick">FAQ</p><h2>Good questions.</h2><p class="sub">The ones pilots ask first.</p>
  <div class="faq">
