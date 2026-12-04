@@ -30,6 +30,7 @@ nav{margin-left:auto;display:flex;gap:24px;font-size:14.5px}nav a{color:var(--di
 .dl{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .big{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border-radius:30px;background:linear-gradient(180deg,#4fa3ff,#2f7fd6);color:#fff;font:600 18px 'Segoe UI';box-shadow:0 8px 30px rgba(61,143,224,.35)}
 .big:hover{text-decoration:none;filter:brightness(1.08)}.big svg{width:20px;height:20px}
+.hbtn.hsc{margin-left:10px!important}@media (max-width:860px){.hbtn.hsc{display:none}}html.not-win .hsc{display:none}
 .free{padding:4px 12px;border-radius:20px;border:1px solid #1d6a43;background:rgba(61,220,132,.1);color:var(--ok);font-size:13px;font-weight:600;letter-spacing:1px}
 .micro{margin:12px 2px 0;color:var(--dim);font-size:14px}
 .ghost{padding:14px 24px;border-radius:30px;border:1px solid var(--blue);color:var(--blue2);font-size:16px}
@@ -149,14 +150,14 @@ header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,2
 </style></head><body>
 <header><div class="wrap top"><img src="img/w-icon.png" alt=""><img class="wmk" src="img/wordmark.png" alt="S.C. Wingman">
 <nav><a href="#features">Features</a><a href="#smart-citizen">Smart Citizen</a><a href="#pricing">Free</a><a href="#faq">FAQ</a><a href="#help">Help</a></nav>
-<a class="hbtn" href="#download">Download S.C. Wingman</a></div></header>
+<a class="hbtn" href="#download">Download S.C. Wingman</a><a class="hbtn hsc" href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest" target="_blank" rel="noopener">Download Smart Citizen</a></div></header>
 
 <div class="hero"><div class="wrap hgrid">
  <div>
   <div class="badge wfly" role="img" aria-label="S.C. Wingman"><img src="img/w-ring-192.png" srcset="img/w-ring-96.png 1x, img/w-ring-192.png 2x, img/w-ring-288.png 3x, img/w-ring-384.png 4x" alt=""><div class="s1"><img src="img/w-ships-192.png" srcset="img/w-ships-96.png 1x, img/w-ships-192.png 2x, img/w-ships-288.png 3x, img/w-ships-384.png 4x" alt=""><i class="ex e1"></i><i class="ex e2"></i></div></div>
   <h1>Your wingman<br>at the <span>screen edge.</span></h1>
   <p class="lead">Lists, calls, crew, ship parts and every keybind you own, one tab away. Free, built by a pilot for pilots.</p>
-  <div class="dl" id="download"><div class="pnote"><p><b>S.C. Wingman runs on your Windows PC.</b> Send yourself the link to download S.C. Wingman on your PC.</p><button type="button" class="share">Send me the link</button><span class="copied" hidden>Link copied</span></div><a class="big" href="https://github.com/tartartatum/scwingman/releases/latest/download/SCWingman-Setup.exe">Download S.C. Wingman</a><span class="free">FREE</span><a href="https://discord.gg/JwH6NHGXCW" target="_blank" rel="noopener">Join our Discord</a></div>
+  <div class="dl" id="download"><div class="pnote"><p><b>S.C. Wingman runs on your Windows PC.</b> Send yourself the link to download S.C. Wingman on your PC.</p><button type="button" class="share">Send me the link</button><span class="copied" hidden>Link copied</span></div><a class="big" href="https://github.com/tartartatum/scwingman/releases/latest/download/SCWingman-Setup.exe">Download S.C. Wingman</a><a class="big" href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest" target="_blank" rel="noopener">Download Smart Citizen</a><span class="free">FREE</span><a href="https://discord.gg/JwH6NHGXCW" target="_blank" rel="noopener">Join our Discord</a></div>
   <p class="micro">Windows 10 / 11 · no account needed</p>
   <p class="micro">Real ship pictures: optional, off by default. Turn on "Show real ship pictures" in Settings and Wingman downloads them from FleetYards.net to your PC.</p>
  </div>
@@ -181,7 +182,7 @@ header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,2
  <div class="feat"><div class="txt"><div class="num">01</div><h3>The Wingman side panel <span class="tag f">FREE</span></h3>
   <p>Thin tabs at the edge of your screen, like Smart Citizen's. Click one and a narrow drawer slides out; click it again and it's gone.</p>
   <ul><li>Status: calls (rescue, fight, fuel, medic) and your live ship data</li><li>Crew: party, org wings and health, after a Discord sign-in</li><li>Hangar: your starred ships and their parts, from Smart Citizen</li><li>Drag the tab strip up or down; it remembers where you put it</li></ul></div>
-  <div class="duo"><div class="shot"><img src="img/status.webp" alt="Status tab"></div><div class="shot"><img src="img/hangar.webp" alt="Hangar tab with starred ships"></div></div></div>
+  <div><div class="duo" style="align-items:start"><div class="shot"><img src="img/status.webp" alt="Status tab"><p class="scap">Status: calls, servers and your ship</p></div><div class="shot"><img src="img/hangar-011.webp" width="1304" height="1708" loading="lazy" style="width:100%;height:auto" alt="Hangar tab: starred Smart Citizen ships, one opened to show its installed parts"><p class="scap">Hangar: your ships and their parts</p></div></div><div class="duo" style="margin-top:14px;align-items:start"><div class="shot"><img src="img/lists-011.webp" width="1304" height="1709" loading="lazy" style="width:100%;height:auto" alt="Lists tab: buy, haul and harvest lists, with the materials of your Smart Citizen items"><p class="scap">Lists: buy, haul, harvest, with your materials</p></div><div class="shot"><img src="img/help-011.webp" width="1304" height="1269" loading="lazy" style="width:100%;height:auto" alt="Help tab: plain-word answers with a Go button that takes you to the spot"><p class="scap">Help: plain words, Go takes you there</p></div></div></div></div>
 
  <div class="feat flip"><div class="txt"><div class="num">02</div><h3>Kneeboard key search <span class="tag f">FREE</span></h3>
   <p>Type a few letters, see the key. Wingman reads your own keybind file from the game folder, so the answer is your binding, not a default list.</p>
@@ -265,13 +266,13 @@ header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,2
 </section>
 
 <div class="cta"><img src="img/w-icon.png" alt=""><h2>Fly with a wingman.</h2><p class="sub" style="margin:0 auto 26px">Free for Windows 10 / 11. No account needed.</p>
- <div class="dl"><div class="pnote"><p><b>S.C. Wingman runs on your Windows PC.</b> Send yourself the link to download S.C. Wingman on your PC.</p><button type="button" class="share">Send me the link</button><span class="copied" hidden>Link copied</span></div><a class="big" href="https://github.com/tartartatum/scwingman/releases/latest/download/SCWingman-Setup.exe">Download S.C. Wingman</a><a href="https://discord.gg/JwH6NHGXCW" target="_blank" rel="noopener">Join our Discord</a><a class="ghost" href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest">Get Smart Citizen</a></div></div>
+ <div class="dl"><div class="pnote"><p><b>S.C. Wingman runs on your Windows PC.</b> Send yourself the link to download S.C. Wingman on your PC.</p><button type="button" class="share">Send me the link</button><span class="copied" hidden>Link copied</span></div><a class="big" href="https://github.com/tartartatum/scwingman/releases/latest/download/SCWingman-Setup.exe">Download S.C. Wingman</a><a class="big" href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest" target="_blank" rel="noopener">Download Smart Citizen</a><a href="https://discord.gg/JwH6NHGXCW" target="_blank" rel="noopener">Join our Discord</a></div></div>
 </div>
 
 <footer id="help"><div class="wrap fgrid">
  <div><h5>S.C. WINGMAN</h5><p>Free tools for Star Citizen pilots and crews. Made by RAZ, a Star Citizen pilot and video maker.</p><p>CmdGlas is now S.C. Wingman. Same tools, same keys.</p></div>
  <div><h5>TOOLS</h5><a href="#features">Side panel</a><a href="#features">Kneeboard</a><a href="#features">Holo telemetry</a><a href="#features">Command Deck</a></div>
- <div><h5>DOWNLOADS</h5><a href="#download">Download S.C. Wingman</a><a href="https://cmdglas-keys.cmdglas-key-service.workers.dev/downloads">Download with key</a></div>
+ <div><h5>DOWNLOADS</h5><a href="#download">Download S.C. Wingman</a><a href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest" target="_blank" rel="noopener">Download Smart Citizen</a><a href="https://cmdglas-keys.cmdglas-key-service.workers.dev/downloads">Download with key</a></div>
  <div><h5>HELP</h5><a href="#faq">FAQ</a><a href="mailto:raz@scwingman.com">raz@scwingman.com</a><a href="#ai">Built with AI</a></div>
  <div><h5>COMMUNITY</h5><a href="#help">Discord: ask RAZ, the maker</a><a href="https://github.com/Osiris-DevWorks/smart-citizen/releases/latest">Smart Citizen</a></div>
 </div>
@@ -280,7 +281,7 @@ header{background:rgba(10,27,49,.86)!important;border-bottom-color:rgba(79,163,2
 
 (function () { var ua = navigator.userAgent || '', d = navigator.userAgentData, win = /Windows NT/.test(ua) && !/Windows Phone/.test(ua),
   mobile = (d && d.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  if (!win || mobile) { document.documentElement.classList.add('not-win'); Array.prototype.forEach.call(document.querySelectorAll('a.hbtn'), function (h) { h.textContent = 'Get the link'; }); }
+  if (!win || mobile) { document.documentElement.classList.add('not-win'); Array.prototype.forEach.call(document.querySelectorAll('a.hbtn:not(.hsc)'), function (h) { h.textContent = 'Get the link'; }); }
   var url = 'https://scwingman.com/', text = 'S.C. Wingman: free Star Citizen tools for my Windows PC';
   Array.prototype.forEach.call(document.querySelectorAll('.pnote .share'), function (b) { if (!navigator.share) b.textContent = 'Copy the link';
     b.onclick = function () { if (navigator.share) { navigator.share({ title: 'S.C. Wingman', text: text, url: url }).catch(function () {}); return; }
