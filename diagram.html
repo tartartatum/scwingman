@@ -792,9 +792,9 @@ const ys=[140,265,390,520,645,770,895];
 [['VoiceAttack','Carries out orders, plots the course.',C,'with Mainframe'],['Star Citizen','Sends live ship and player data.',W],['Telemetry helper','Reads it once, feeds every display.'],['Smart Citizen','Unpacks the game files.'],['Wingman','Your ships, blueprints and contracts.'],['Wiki and UEX','Community data on items and shops.'],['Library','The facts Lux looks up.']].forEach((q,i)=>o+=blk(ys[i],...q));
 o+=flow(`M571 ${ys[0]+88}V${ys[1]-6}`,'order')+flow(`M571 ${ys[1]+88}V${ys[2]-6}`)+flow(`M571 ${ys[3]+88}V${ys[4]-6}`)+flow(`M571 ${ys[5]-14}V${ys[4]+90}`)+flow(`M571 ${ys[5]+88}V${ys[6]-6}`);
 o+=flow('M334 184H412','order')+flow('M412 434H334')+flow('M412 939H334');
-o+=flow('M728 420H812')+flow('M728 680H766V'+(dL[1]+150)+'H'+(dL[0]-8))+flow(`M${(dB[0]-8).toFixed(1)} ${dB[1]-60}H748V176H728`,'order');
+o+=flow('M728 420H818')+flow('M728 680H766V'+(dL[1]+150)+'H'+(dL[0]-8))+flow(`M${(dB[0]-8).toFixed(1)} ${dB[1]-60}H748V176H728`,'order');
 o+=flow(`M${cB[0]} ${cB[1]-8}V579`,'data',0)+flow(`M1746 936V${(dB[1]+10).toFixed(1)}`,'order');
-o+=flow('M1868 984V1034H100V994','order')+P('M738 491H758','none',V,7)+flow('M750 140H774V491H812','data',0)+flow('M334 491H782','data',0)+tx(1300,1028,'voice',17,C,'middle');
+o+=flow('M1868 984V1034H100V994','order')+P('M738 491H758','none',V,7)+flow('M728 140H774V491H818','data',0)+flow('M334 491H782','data',0)+tx(1300,1028,'voice',17,C,'middle');
 
 mc.font=`18px ${FB}`;const l1=mc.measureText('Information').width,l2=mc.measureText("The pilot's orders").width,gp=(900-420-2*66-l1-l2)/3,lx=420+gp,lg=lx+66+l1+gp;
 o+=flow(`M${lx} 80H${lx+54}`)+tx(lx+66,86,'Information',18,S)+flow(`M${lg} 80H${lg+54}`,'order')+tx(lg+66,86,"The pilot's orders",18,C);
